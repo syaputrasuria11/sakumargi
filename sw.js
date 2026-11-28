@@ -1,6 +1,6 @@
 /* Saku Mahasiswa — service worker (PWA offline + install) */
 
-const CACHE = 'saku-mahasiswa-v3';
+const CACHE = 'saku-mahasiswa-v4';
 
 const CORE = [
   './',
@@ -16,6 +16,8 @@ const CORE = [
   'auth-gate.js',
   'login.html',
   'login.js',
+  'admin-login.html',
+  'admin-login.js',
   'admin.html',
   'admin.js',
   'logo.svg',

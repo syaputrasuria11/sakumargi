@@ -20,11 +20,10 @@
     if (!session) { location.replace('login.html'); return; }
 
     const me = session.user;
-    $('#me').textContent = me.email || '—';
+    $('#me').textContent = (me.user_metadata && (me.user_metadata.name || me.user_metadata.username)) || me.email || '—';
 
-    // ADMIN CHECK: RLS di DB jadi penjaga sebenarnya; di sini cek is_admin/email untuk tampilan
-    const { data: myProfile } = await A.client().from('users').select('is_admin').eq('id', me.id).single();
-    const isAdmin = (myProfile && myProfile.is_admin) || A.isAdminEmail(me.email);
+    // ADMIN CHECK (RLS jadi penjaga sebenarnya): is_admin di DB atau adminUsers allowlist; TANPA email
+    const isAdmin = await A.isAdmin(me);
     if (!isAdmin) {
       notice.hidden = false; notice.textContent = 'Kamu bukan admin. (Akses ditolak.)';
       $('#userTable').hidden = true; return;
@@ -47,8 +46,7 @@
 
     tbody.innerHTML = users.map(u => `
       <tr>
-        <td>${esc(u.name || '—')}</td>
-        <td>${esc(u.email || '—')}</td>
+        <td>${esc(u.username || u.name || '—')}</td>
         <td>${esc(u.provider || '—')}</td>
         <td>${esc(fmt(u.created_at))}</td>
         <td>${esc(fmt(u.last_login_at))}</td>

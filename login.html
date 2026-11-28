@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#E0243B">
+  <meta name="robots" content="noindex">
   <title>Masuk / Daftar · Saku Mahasiswa</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -24,28 +25,23 @@
 
     <main class="content">
       <section class="panel">
-        <!-- OAuth -->
-        <div class="oauth-row" style="display:grid;gap:10px;margin-bottom:14px">
-          <button class="btn btn-ghost btn-block" type="button" data-oauth="google">🔵 Lanjut dengan Google</button>
-          <button class="btn btn-ghost btn-block" type="button" data-oauth="facebook">🟦 Lanjut dengan Facebook</button>
-        </div>
-
-        <p class="field-label" style="text-align:center;margin:8px 0">atau</p>
-
-        <!-- Email + password -->
+        <!-- Tanpa email & tanpa Google/Facebook: nama + sandi -->
         <form id="authForm" class="form" novalidate>
           <div class="form-grid" style="grid-template-columns:1fr">
-            <div class="field" id="nameField" hidden>
+            <div class="field">
               <label class="field-label" for="name">Nama</label>
-              <input class="input" type="text" id="name" name="name" maxlength="60" autocomplete="name">
+              <input class="input" type="text" id="name" name="name" required maxlength="40"
+                     autocomplete="username" autocapitalize="none" autocorrect="off" autofocus>
             </div>
             <div class="field">
-              <label class="field-label" for="email">Email</label>
-              <input class="input" type="email" id="email" name="email" required autocomplete="email">
+              <label class="field-label" for="password">Sandi</label>
+              <input class="input" type="password" id="password" name="password" required minlength="6"
+                     autocomplete="current-password">
             </div>
-            <div class="field">
-              <label class="field-label" for="password">Password</label>
-              <input class="input" type="password" id="password" name="password" required minlength="6" autocomplete="current-password">
+            <div class="field" id="confirmField" hidden>
+              <label class="field-label" for="confirm">Perkuat sandi (ketik ulang)</label>
+              <input class="input" type="password" id="confirm" name="confirm" minlength="6"
+                     autocomplete="new-password">
             </div>
           </div>
           <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Masuk</button>
@@ -56,10 +52,12 @@
           <button type="button" id="toggleMode" style="color:var(--red-600);font-weight:700;text-decoration:underline">Daftar</button>
         </p>
 
-        <p class="hint-note" id="notice" hidden></p>
+        <p class="hint-note" id="notice" hidden role="alert"></p>
       </section>
 
-      <p style="text-align:center;margin-top:14px"><a href="index.html" style="color:var(--muted);font-size:13px">← Kembali tanpa login (demo)</a></p>
+      <p style="text-align:center;margin-top:14px">
+        <a href="admin-login.html" style="color:var(--muted);font-size:13px">Area admin</a>
+      </p>
     </main>
   </div>
 

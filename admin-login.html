@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#E0243B">
+  <meta name="robots" content="noindex">
+  <title>Login Admin · Saku Mahasiswa</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="catatan">
+  <div class="app" style="max-width:460px">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="logo.svg" width="52" height="52" alt="" aria-hidden="true">
+        <div class="brand-text">
+          <h1 class="brand-name">Saku Mahasiswa</h1>
+          <p class="brand-tagline">Area admin · hanya untuk kamu</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="panel">
+        <!-- Admin private: nama + sandi (+ perkuat sandi saat daftar); tanpa email; tanpa Google/Facebook -->
+        <form id="adminForm" class="form" novalidate>
+          <div class="form-grid" style="grid-template-columns:1fr">
+            <div class="field">
+              <label class="field-label" for="name">Nama admin</label>
+              <input class="input" type="text" id="name" name="name" required maxlength="40"
+                     autocomplete="username" autocapitalize="none" autocorrect="off" autofocus>
+            </div>
+            <div class="field">
+              <label class="field-label" for="password">Sandi</label>
+              <input class="input" type="password" id="password" name="password" required minlength="6" autocomplete="current-password">
+            </div>
+            <div class="field" id="confirmField" hidden>
+              <label class="field-label" for="confirm">Perkuat sandi (ketik ulang)</label>
+              <input class="input" type="password" id="confirm" name="confirm" minlength="6" autocomplete="new-password">
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Masuk admin</button>
+        </form>
+
+        <p style="text-align:center;margin-top:14px;font-size:14px;color:var(--muted)">
+          <span id="modeText">Belum punya akun admin?</span>
+          <button type="button" id="toggleMode" style="color:var(--red-600);font-weight:700;text-decoration:underline">Daftar admin</button>
+        </p>
+
+        <p class="hint-note" id="notice" hidden role="alert"></p>
+      </section>
+
+      <p style="text-align:center;margin-top:14px"><a href="index.html" style="color:var(--muted);font-size:13px">← Kembali</a></p>
+    </main>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script src="supabase-auth.js"></script>
+  <script src="admin-login.js"></script>
+</body>
+</html>

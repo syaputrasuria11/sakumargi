@@ -12,6 +12,7 @@ window.SUPABASE_CONFIG = {
     try { return new URL('login.html', window.location.href).href; } catch (e) { return window.location.href; }
   })(),
 
-  // admin: daftar email admin (UX saja). Keamanan SEBENARNYA di RLS `is_admin` di DB.
-  adminEmails: ['you@example.com'],
+  // admin PRIVATE (hanya kamu). Keamanan SEBENARNYA di RLS `is_admin` di DB; ini UX.
+  // tanpa email: admin = NAMA. (kamu = 'suria')
+  adminUsers: ['suria'],
 };

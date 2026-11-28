@@ -52,7 +52,43 @@ window.SakuAuth = (() => {
     return data;
   }
 
-  async function signInOAuth(provider) {           // 'google' | 'facebook'
+  // ---- Tanpa email: username + sandi (email SINTETIS untuk Supabase; provider Email aktif + Confirm email MATI) ----
+  function usernameToEmail(name) {
+    const slug = String(name || '').trim().toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'user';
+    return slug + '@sakumahasiswa.local';
+  }
+
+  async function signUpUsername(name, password) {
+    const c = client(); if (!c) throw new Error('Supabase belum dikonfigurasi');
+    const { data, error } = await c.auth.signUp({
+      email: usernameToEmail(name), password,
+      options: { data: { name, username: name }, emailRedirectTo: cfg.redirectTo },
+    });
+    if (error) throw error;
+    return data;
+  }
+
+  async function signInUsername(name, password) {
+    const c = client(); if (!c) throw new Error('Supabase belum dikonfigurasi');
+    const { data, error } = await c.auth.signInWithPassword({ email: usernameToEmail(name), password });
+    if (error) throw error;
+    return data;
+  }
+
+  // ADMIN check: is_admin di DB (RLS jadi penjaga sebenarnya) atau adminUsers/email allowlist
+  async function isAdmin(user) {
+    const c = client(); if (!c || !user) return false;
+    try {
+      const { data } = await c.from('users').select('is_admin').eq('id', user.id).single();
+      if (data && data.is_admin) return true;
+    } catch (e) { /* abaikan */ }
+    const meta = user.user_metadata || {};
+    const candidates = [meta.name, meta.username, meta.full_name, user.email].filter(Boolean).map(s => String(s).toLowerCase());
+    const admins = (cfg.adminUsers || cfg.adminEmails || []).map(s => String(s).toLowerCase());
+    return candidates.some(x => admins.includes(x)) || isAdminEmail(user.email);
+  }
+
+  async function signInOAuth(provider) {           // (tidak dipakai lagi di UI; butuh provider di Supabase)
     const c = client(); if (!c) throw new Error('Supabase belum dikonfigurasi');
     const { data, error } = await c.auth.signInWithOAuth({
       provider,
@@ -75,6 +111,7 @@ window.SakuAuth = (() => {
     const row = {
       id: user.id,
       email: user.email || null,
+      username: meta.username || meta.name || null,
       name: meta.name || meta.full_name || meta.user_name || null,
       avatar_url: meta.avatar_url || meta.picture || null,
       provider: appMeta.provider || (appMeta.providers && appMeta.providers[0]) || 'email',
@@ -88,5 +125,5 @@ window.SakuAuth = (() => {
     return (cfg.adminEmails || []).map(e => e.toLowerCase()).includes(String(email).toLowerCase());
   }
 
-  return { ready, client, getSession, getUser, onAuthStateChange, signUpEmail, signInEmail, signInOAuth, signOut, saveProfile, isAdminEmail, cfg };
+  return { ready, client, getSession, getUser, onAuthStateChange, signUpEmail, signInEmail, signUpUsername, signInUsername, signInOAuth, signOut, saveProfile, isAdmin, isAdminEmail, usernameToEmail, cfg };
 })();
