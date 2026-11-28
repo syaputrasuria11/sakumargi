@@ -1,7 +1,7 @@
 /* Saku Mahasiswa — konfigurasi Supabase (PUBLIC anon key saja; JANGAN service_role key) */
 window.SUPABASE_CONFIG = {
   // dari Supabase: Project Settings → API
-  url: 'https://YOUR-PROJECT-REF.supabase.co',
+  url: 'https://vvibifhrqbmualsfamti.supabase.co',
   anonKey: 'YOUR-SUPABASE-ANON-KEY',          // "anon public" key; aman di frontend KALAU RLS ketat; JANGAN service_role
 
   // jadikan true SETELAH project + schema + provider disiapkan; selama false app jalan tanpa login
