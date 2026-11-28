@@ -2,10 +2,10 @@
 window.SUPABASE_CONFIG = {
   // dari Supabase: Project Settings → API
   url: 'https://vvibifhrqbmualsfamti.supabase.co',
-  anonKey: 'YOUR-SUPABASE-ANON-KEY',          // "anon public" key; aman di frontend KALAU RLS ketat; JANGAN service_role
+  anonKey: 'sb_publishable_wbr63y0m8eVvR7RKOHtWIw_xrQlZYD9',   // publishable key; aman di frontend KALAU RLS ketat; JANGAN sb_secret
 
   // jadikan true SETELAH project + schema + provider disiapkan; selama false app jalan tanpa login
-  authEnabled: false,
+  authEnabled: true,
 
   // URL redirect OAuth (login.html di folder app); daftarkan juga di Supabase Auth → URL Configuration
   redirectTo: (function () {
