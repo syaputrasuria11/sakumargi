@@ -25,7 +25,7 @@
 
     <main class="content">
       <section class="panel">
-        <!-- Tanpa email: nama + sandi + perkuat sandi -->
+        <!-- Tanpa email & tanpa Google/Facebook: hanya Nama + Sandi (tanpa perkuat sandi) -->
         <form id="authForm" class="form" novalidate>
           <div class="form-grid" style="grid-template-columns:1fr">
             <div class="field">
@@ -38,11 +38,6 @@
               <input class="input" type="password" id="password" name="password" required minlength="6"
                      autocomplete="current-password">
             </div>
-            <div class="field" id="confirmField" hidden>
-              <label class="field-label" for="confirm">Perkuat sandi (ketik ulang)</label>
-              <input class="input" type="password" id="confirm" name="confirm" minlength="6"
-                     autocomplete="new-password">
-            </div>
           </div>
           <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Masuk</button>
         </form>
@@ -54,10 +49,7 @@
 
         <p class="hint-note" id="notice" hidden role="alert"></p>
       </section>
-
-      <p style="text-align:center;margin-top:14px">
-        <a href="admin-login.html" style="color:var(--muted);font-size:13px">Area admin</a>
-      </p>
+      <!-- Tidak ada akses ke area admin dari halaman ini -->
     </main>
   </div>
 

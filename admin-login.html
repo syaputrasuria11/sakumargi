@@ -25,7 +25,7 @@
 
     <main class="content">
       <section class="panel">
-        <!-- Admin private: nama + sandi (+ perkuat sandi saat daftar); tanpa email; tanpa Google/Facebook -->
+        <!-- Admin private: HANYA LOGIN (tidak ada fitur daftar). Nama + sandi; tanpa email; tanpa Google/Facebook; tanpa perkuat sandi -->
         <form id="adminForm" class="form" novalidate>
           <div class="form-grid" style="grid-template-columns:1fr">
             <div class="field">
@@ -37,18 +37,9 @@
               <label class="field-label" for="password">Sandi</label>
               <input class="input" type="password" id="password" name="password" required minlength="6" autocomplete="current-password">
             </div>
-            <div class="field" id="confirmField" hidden>
-              <label class="field-label" for="confirm">Perkuat sandi (ketik ulang)</label>
-              <input class="input" type="password" id="confirm" name="confirm" minlength="6" autocomplete="new-password">
-            </div>
           </div>
           <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Masuk admin</button>
         </form>
-
-        <p style="text-align:center;margin-top:14px;font-size:14px;color:var(--muted)">
-          <span id="modeText">Belum punya akun admin?</span>
-          <button type="button" id="toggleMode" style="color:var(--red-600);font-weight:700;text-decoration:underline">Daftar admin</button>
-        </p>
 
         <p class="hint-note" id="notice" hidden role="alert"></p>
       </section>
