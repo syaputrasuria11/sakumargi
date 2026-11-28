@@ -55,7 +55,7 @@ PWA butuh **HTTPS** (GitHub Pages ok) atau `http://localhost`. `file://` bisa bu
 ### Catatan
 - **Android Chrome** muncul prompt *install*; **iOS** tanpa prompt otomatis
 - **Data `localStorage`** tersimpan per *origin*; saat pindah ke URL GitHub Pages, data lokal lama tidak ikut; gunakan **Ekspor CSV** untuk cadangkan
-- Setelah update, service worker memperbarui cache (`saku-margi-v1`)
+- Setelah update, service worker memperbarui cache (`saku-mahasiswa-v1`)
 
 ## 📁 Struktur
 
