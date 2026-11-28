@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="c"><circle cx="256" cy="256" r="172"/></clipPath>
+    <path id="arc" d="M 40 256 A 216 216 0 0 0 472 256"/>
+  </defs>
+  <!-- cincin luar -->
+  <circle cx="256" cy="256" r="240" fill="#A8192E"/>
+  <circle cx="256" cy="256" r="172" fill="#F3E9DC"/>
+  <!-- avatar -->
+  <g clip-path="url(#c)">
+    <g transform="translate(256 256) scale(0.72) translate(-256 -256)">
+      <path d="M70 512 Q80 372 256 358 Q432 372 442 512 Z" fill="#A8192E"/>
+      <path d="M226 362 L256 410 L286 362 Z" fill="#FFFFFF"/>
+      <path d="M218 356 L256 414 L236 362 Z" fill="#8E1426"/>
+      <path d="M294 356 L256 414 L276 362 Z" fill="#8E1426"/>
+      <rect x="226" y="298" width="60" height="68" rx="20" fill="#D7A074"/>
+      <ellipse cx="177" cy="244" rx="12" ry="20" fill="#DDA97D"/>
+      <ellipse cx="335" cy="244" rx="12" ry="20" fill="#DDA97D"/>
+      <ellipse cx="256" cy="232" rx="80" ry="92" fill="#E6B88C"/>
+      <path d="M172 226 Q158 110 256 106 Q356 108 340 226 Q334 176 296 168 Q250 186 204 170 Q178 188 172 226 Z" fill="#1A1A1A"/>
+      <rect x="186" y="214" width="62" height="48" rx="16" fill="#E8E39A" fill-opacity="0.55" stroke="#111" stroke-width="9"/>
+      <rect x="264" y="214" width="62" height="48" rx="16" fill="#E8E39A" fill-opacity="0.55" stroke="#111" stroke-width="9"/>
+      <path d="M248 232 H264" stroke="#111" stroke-width="8" stroke-linecap="round"/>
+      <path d="M238 296 Q256 304 274 296" fill="none" stroke="#8A5A3C" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- nama -->
+  <text font-family="Helvetica, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="3" fill="#F3E9DC" text-anchor="middle">
+    <textPath href="#arc" startOffset="50%">SURIA SYAPUTRA MARGOLANG</textPath>
+  </text>
+  <!-- titik hiasan di atas -->
+  <circle cx="226" cy="40" r="5" fill="#F3E9DC"/>
+  <circle cx="256" cy="40" r="5" fill="#F3E9DC"/>
+  <circle cx="286" cy="40" r="5" fill="#F3E9DC"/>
+</svg>

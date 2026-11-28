@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#E0243B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Saku Margi">
+  <meta name="description" content="Saku Margi — fitur menabung: atur target, pantau progres, dan kumpulkan dana.">
+  <title>Menabung · Saku Margi</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="tabungan">
+  <div class="app">
+
+    <!-- ================= HEADER ================= -->
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="logo.svg" width="52" height="52" alt="" aria-hidden="true">
+        <div class="brand-text">
+          <h1 class="brand-name"><a class="brand-home" href="index.html">Saku Margi</a></h1>
+          <p class="brand-tagline">Menabung lah lek, udah tua kita ini</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navigasi">
+        <a class="nav-link" href="index.html">Catatan</a>
+        <a class="nav-link is-active" href="tabungan.html" aria-current="page">Menabung</a>
+      </nav>
+    </header>
+
+    <main class="content">
+
+      <!-- ================= RINGKASAN ================= -->
+      <section class="summary" aria-label="Ringkasan tabungan">
+        <article class="card card-balance">
+          <span class="card-label">Total Terkumpul</span>
+          <strong class="card-value" id="totalSaved">Rp 0</strong>
+          <span class="card-hint" id="goalCount">0 tujuan</span>
+        </article>
+        <article class="card card-income">
+          <span class="card-label">Total Target</span>
+          <strong class="card-value" id="totalTarget">Rp 0</strong>
+          <span class="card-hint">dana yang dituju</span>
+        </article>
+        <article class="card card-expense">
+          <span class="card-label">Progres Keseluruhan</span>
+          <strong class="card-value" id="totalPct">0%</strong>
+          <span class="card-hint" id="totalRemaining">sisa Rp 0</span>
+        </article>
+      </section>
+
+      <!-- ================= TUJUAN BARU ================= -->
+      <section class="panel panel-photo" aria-labelledby="goalFormTitle">
+        <div class="panel-head">
+          <h2 class="panel-title" id="goalFormTitle">Tujuan menabung</h2>
+        </div>
+
+        <form id="goalForm" class="form" novalidate>
+          <div class="form-grid">
+            <div class="field field-wide">
+              <label class="field-label" for="goalName">Nama tujuan</label>
+              <input class="input" type="text" id="goalName" name="name"
+                     placeholder="mis. Liburan, Dana Darurat, Beli HP…" maxlength="60" required autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="goalTarget">Target (Rp)</label>
+              <input class="input" type="number" id="goalTarget" name="target"
+                     placeholder="0" min="1" step="1" inputmode="numeric" required>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="goalDate">Target tanggal <span class="optional">(opsional)</span></label>
+              <input class="input" type="date" id="goalDate" name="targetDate">
+            </div>
+
+
+            <div class="field field-wide">
+              <label class="field-label" for="goalNote">Catatan <span class="optional">(opsional)</span></label>
+              <input class="input" type="text" id="goalNote" name="note" placeholder="detail singkat…" maxlength="120" autocomplete="off">
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">Buat tujuan</button>
+        </form>
+      </section>
+
+      <!-- ================= DAFTAR TUJUAN ================= -->
+      <section class="panel" aria-labelledby="goalsTitle">
+        <div class="panel-head">
+          <h2 class="panel-title" id="goalsTitle">Tujuan tabunganku</h2>
+        </div>
+        <div class="goal-grid" id="goalGrid"></div>
+
+        <div class="empty" id="emptyGoals" hidden>
+          <p class="empty-title">Belum ada tujuan</p>
+          <p class="empty-sub">Buat target tabungan pertamamu di atas, yuk!</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>Data tersimpan otomatis di browser kamu.</span>
+      <span class="footer-dot">·</span>
+      <span>Saku Margi v1.0</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="common.js"></script>
+  <script src="tabungan.js"></script>
+  <script src="pwa.js" defer></script>
+</body>
+</html>

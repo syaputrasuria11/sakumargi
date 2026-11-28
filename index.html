@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#E0243B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Saku Margi">
+  <meta name="description" content="Saku Margi — aplikasi pencatatan keuangan pribadi yang manis, minimalis, dan elegan.">
+  <title>Saku Margi · Catatan Keuangan</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="catatan">
+  <div class="app">
+
+    <!-- ================= HEADER ================= -->
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="logo.svg" width="52" height="52" alt="" aria-hidden="true">
+        <div class="brand-text">
+          <h1 class="brand-name">Saku Margi</h1>
+          <p class="brand-tagline">Catatan keuangan yang manis &amp; rapi 🌸</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navigasi">
+        <a class="nav-link is-active" href="index.html" aria-current="page">📒 Catatan</a>
+        <a class="nav-link" href="tabungan.html">🏦 Menabung</a>
+      </nav>
+    </header>
+
+    <main class="content">
+
+      <!-- ================= RINGKASAN ================= -->
+      <section class="summary" aria-label="Ringkasan saldo">
+        <article class="card card-balance">
+          <span class="card-label">Saldo</span>
+          <strong class="card-value" id="totalBalance">Rp 0</strong>
+          <span class="card-hint" id="txCount">0 catatan</span>
+        </article>
+        <article class="card card-income">
+          <span class="card-label">Pemasukan</span>
+          <strong class="card-value" id="totalIncome">Rp 0</strong>
+          <span class="card-hint">＋ uang masuk</span>
+        </article>
+        <article class="card card-expense">
+          <span class="card-label">Pengeluaran</span>
+          <strong class="card-value" id="totalExpense">Rp 0</strong>
+          <span class="card-hint">－ uang keluar</span>
+        </article>
+      </section>
+
+      <!-- ================= FORM TAMBAH ================= -->
+      <section class="panel panel-photo" aria-labelledby="formTitle">
+        <div class="panel-head">
+          <h2 class="panel-title" id="formTitle">Catat baru</h2>
+          <span class="panel-emoji" aria-hidden="true">📝</span>
+        </div>
+
+        <form id="txForm" class="form" novalidate>
+          <!-- Tipe -->
+          <div class="type-toggle" role="radiogroup" aria-label="Jenis transaksi">
+            <label class="type-option type-income">
+              <input type="radio" name="type" value="income" checked>
+              <span class="type-pill"><span aria-hidden="true">＋</span> Pemasukan</span>
+            </label>
+            <label class="type-option type-expense">
+              <input type="radio" name="type" value="expense">
+              <span class="type-pill"><span aria-hidden="true">－</span> Pengeluaran</span>
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <!-- Judul -->
+            <div class="field field-wide">
+              <label class="field-label" for="title">Judul</label>
+              <input class="input" type="text" id="title" name="title"
+                     placeholder="mis. Makan siang, Gaji, Netflix…"
+                     maxlength="80" required autocomplete="off">
+            </div>
+
+            <!-- Kategori -->
+            <div class="field">
+              <label class="field-label" for="category">Kategori</label>
+              <select class="input" id="category" name="category" required></select>
+            </div>
+
+            <!-- Jumlah -->
+            <div class="field">
+              <label class="field-label" for="amount">Jumlah (Rp)</label>
+              <input class="input" type="number" id="amount" name="amount"
+                     placeholder="0" min="1" step="1" inputmode="numeric" required>
+            </div>
+
+            <!-- Tanggal -->
+            <div class="field">
+              <label class="field-label" for="date">Tanggal</label>
+              <input class="input" type="date" id="date" name="date" required>
+            </div>
+
+            <!-- Catatan -->
+            <div class="field">
+              <label class="field-label" for="note">Catatan <span class="optional">(opsional)</span></label>
+              <input class="input" type="text" id="note" name="note"
+                     placeholder="detail singkat…" maxlength="120" autocomplete="off">
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">
+            <span aria-hidden="true">🎀</span> Tambah catatan
+          </button>
+        </form>
+      </section>
+
+      <!-- ================= RIWAYAT ================= -->
+      <section class="panel" aria-labelledby="historyTitle">
+        <div class="panel-head">
+          <h2 class="panel-title" id="historyTitle">Riwayat</h2>
+          <div class="panel-actions">
+            <button class="btn btn-ghost btn-sm" id="exportBtn" type="button" title="Unduh CSV">
+              <span aria-hidden="true">⬇️</span> Ekspor
+            </button>
+            <button class="btn btn-ghost btn-sm btn-danger" id="clearBtn" type="button" title="Hapus semua catatan">
+              <span aria-hidden="true">🧹</span> Kosongkan
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="segmented" role="tablist" aria-label="Filter jenis">
+            <button class="seg-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">Semua</button>
+            <button class="seg-btn" type="button" data-filter="income" role="tab" aria-selected="false">Pemasukan</button>
+            <button class="seg-btn" type="button" data-filter="expense" role="tab" aria-selected="false">Pengeluaran</button>
+          </div>
+          <div class="search">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input class="input search-input" type="search" id="search"
+                   placeholder="Cari catatan…" autocomplete="off" aria-label="Cari catatan">
+          </div>
+        </div>
+
+        <ul class="tx-list" id="txList"></ul>
+
+        <!-- Empty state -->
+        <div class="empty" id="emptyState" hidden>
+          <div class="empty-art" aria-hidden="true">🌷</div>
+          <p class="empty-title">Belum ada catatan</p>
+          <p class="empty-sub">Tambah transaksi pertamamu di atas, yuk!</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>💾 Data tersimpan otomatis di browser kamu.</span>
+      <span class="footer-dot">·</span>
+      <span>Saku Margi v1.0</span>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+  <script src="pwa.js" defer></script>
+</body>
+</html>
