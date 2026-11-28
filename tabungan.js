@@ -1,5 +1,5 @@
 /* =========================================================================
-   Saku Margi — halaman Menabung
+   Saku Mahasiswa — halaman Menabung
    Tujuan tabungan + riwayat setoran/tarik. Data di localStorage.
    ========================================================================= */
 

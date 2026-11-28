@@ -1,5 +1,5 @@
 /* =========================================================================
-   Saku Margi — utilitas bersama antar halaman
+   Saku Mahasiswa — utilitas bersama antar halaman
    ========================================================================= */
 
 window.Saku = (() => {

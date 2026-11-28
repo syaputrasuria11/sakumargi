@@ -1,4 +1,4 @@
-# 🌸 Saku Margi — Catatan Keuangan
+# 🌸 Saku Mahasiswa — Catatan Keuangan
 
 Aplikasi web pencatatan keuangan pribadi dengan tema **merah & hitam**, desain **minimalis, lucu, elegan, dan bersih**. Tidak perlu server, tidak perlu instalasi, dan tidak perlu build step.
 
@@ -46,7 +46,7 @@ Aplikasi ini **PWA** (Progressive Web App): bisa **di-install ke HP** & dibuka o
 PWA butuh **HTTPS** (GitHub Pages ok) atau `http://localhost`. `file://` bisa buka, tapi **service worker tidak aktif** (tidak bisa install/offline).
 
 ### Isi PWA
-- `manifest.webmanifest` — nama `Saku Margi`, `display: standalone`, `start_url ./index.html`, `scope ./`, `theme_color #E0243B`, `background_color #FAF7F8`, ikon `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `logo.svg`
+- `manifest.webmanifest` — nama `Saku Mahasiswa`, `display: standalone`, `start_url ./index.html`, `scope ./`, `theme_color #E0243B`, `background_color #FAF7F8`, ikon `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `logo.svg`
 - `sw.js` — service worker: pre-cache aset inti, *network-first* halaman + *cache-first* aset, fallback offline; sumber luar (mis. Google Fonts) lewat jaringan
 - `pwa.js` — `navigator.serviceWorker.register('sw.js')`
 - `apple-touch-icon.png` + meta `apple-mobile-web-app-*` untuk iOS; `mobile-web-app-capable`

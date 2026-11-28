@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Saku Margi",
-  "short_name": "Saku Margi",
-  "description": "Saku Margi — pencatatan keuangan pribadi + menabung. Minimalis, elegan, dan bersih.",
+  "name": "Saku Mahasiswa",
+  "short_name": "Saku Mahasiswa",
+  "description": "Saku Mahasiswa — pencatatan keuangan pribadi + menabung. Minimalis, elegan, dan bersih.",
   "lang": "id",
   "dir": "ltr",
   "start_url": "./index.html",

@@ -1,4 +1,4 @@
-/* Saku Margi — service worker (PWA offline + install) */
+/* Saku Mahasiswa — service worker (PWA offline + install) */
 
 const CACHE = 'saku-margi-v1';
 

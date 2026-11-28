@@ -1,5 +1,5 @@
 /* =========================================================================
-   Saku Margi — logika pencatatan keuangan
+   Saku Mahasiswa — logika pencatatan keuangan
    Data disimpan di localStorage browser. Tidak ada server.
    ========================================================================= */
 
