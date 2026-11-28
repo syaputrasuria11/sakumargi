@@ -7,7 +7,8 @@
     // jangan pagari halaman login itu sendiri
     if (/login\.html$/.test(location.pathname)) return;
 
-    const session = await A.getSession();
+    let session = null;
+    try { session = await A.getSession(); } catch (e) { session = null; }
     if (!session) { location.replace('login.html'); return; }
 
     try { await A.saveProfile(session.user); } catch (e) { /* abaikan */ }
