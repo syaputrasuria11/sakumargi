@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#E0243B">
+  <title>Admin · Saku Mahasiswa</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="catatan">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="logo.svg" width="52" height="52" alt="" aria-hidden="true">
+        <div class="brand-text">
+          <h1 class="brand-name">Saku Mahasiswa</h1>
+          <p class="brand-tagline">Halaman admin — daftar pengguna</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navigasi">
+        <a class="nav-link" href="index.html">Catatan</a>
+        <a class="nav-link" href="tabungan.html">Menabung</a>
+      </nav>
+    </header>
+
+    <main class="content">
+      <section class="summary" aria-label="Ringkasan pengguna">
+        <article class="card card-balance"><span class="card-label">Total pengguna</span><strong class="card-value" id="totalUsers">0</strong></article>
+        <article class="card card-income"><span class="card-label">Hari ini</span><strong class="card-value" id="todayUsers">0</strong></article>
+        <article class="card"><span class="card-label">Kamu</span><strong class="card-value" id="me" style="font-size:15px">—</strong></article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Pengguna terdaftar</h2>
+          <button class="btn btn-ghost btn-sm" id="refresh" type="button">Muat ulang</button>
+        </div>
+        <p class="hint-note" id="notice" hidden></p>
+        <div style="overflow-x:auto">
+          <table class="admin-table" id="userTable">
+            <thead><tr><th>Nama</th><th>Email</th><th>Provider</th><th>Daftar</th><th>Login terakhir</th><th>Admin</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="empty" id="emptyUsers" hidden><p class="empty-title">Belum ada pengguna</p></div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>Data user dibaca dari Supabase <code>public.users</code> (RLS admin-only).</span></footer>
+  </div>
+
+  <style>
+    .admin-table { width:100%; border-collapse:collapse; font-size:13.5px; }
+    .admin-table th, .admin-table td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; }
+    .admin-table th { color:var(--muted); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.02em; }
+    .admin-table tr:hover td { background:var(--surface-2); }
+  </style>
+
+  <script src="supabase-config.js"></script>
+  <script src="supabase-auth.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

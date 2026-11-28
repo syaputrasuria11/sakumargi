@@ -1,6 +1,6 @@
 /* Saku Mahasiswa — service worker (PWA offline + install) */
 
-const CACHE = 'saku-mahasiswa-v1';
+const CACHE = 'saku-mahasiswa-v2';
 
 const CORE = [
   './',
@@ -11,6 +11,13 @@ const CORE = [
   'tabungan.js',
   'common.js',
   'pwa.js',
+  'supabase-config.js',
+  'supabase-auth.js',
+  'auth-gate.js',
+  'login.html',
+  'login.js',
+  'admin.html',
+  'admin.js',
   'logo.svg',
   'tujuan-bg.jpg',
   'icon-192.png',
