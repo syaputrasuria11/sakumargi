@@ -1,6 +1,6 @@
 /* Saku Mahasiswa — service worker (PWA offline + install) */
 
-const CACHE = 'saku-mahasiswa-v7';
+const CACHE = 'saku-mahasiswa-v8';
 
 const CORE = [
   './',
